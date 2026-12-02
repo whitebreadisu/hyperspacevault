@@ -1,19 +1,19 @@
 # Runtime dependencies — everything the shipped container imports (RR-11).
 # Test/lint tooling lives in requirements-dev.txt; the Dockerfile's `runtime`
 # stage installs only this file.
-fastapi==0.162.0
-uvicorn[standard]==0.54.0
-sqlalchemy==2.1.6
+fastapi==0.165.0
+uvicorn[standard]==0.55.0
+sqlalchemy==2.1.9
 psycopg2-binary==2.9.13
 alembic==1.20.1
-pydantic==2.14.1
-httpx==0.28.1
+pydantic==2.14.4
+httpx==0.29.0
 # BL-54 S2 (§7.2): POST /api/inventory/import is multipart (file + form
 # fields) -- FastAPI's Form()/File() params require python-multipart
 # installed at runtime, or the route registration itself raises at import
 # time (not just at request time).
-python-multipart==0.0.33
-firebase-admin==7.7.0
+python-multipart==0.0.34
+firebase-admin==7.8.0
 # BL-76 Phase 2 (ADR-0012): card-image mirror/backfill. Pillow stays
 # ingestion-only; google-cloud-storage gained a request-path use in Phase 3
 # (app/routers/images.py streams GCS objects at serve time) -- both already
@@ -21,7 +21,7 @@ firebase-admin==7.7.0
 # httpx above); adds ~15MB (Pillow) + ~5MB (google-cloud-storage + grpc/
 # protobuf deps) to the image.
 Pillow==13.0.0
-google-cloud-storage==3.17.1
+google-cloud-storage==3.17.2
 # BL-136 P3: tcgcsv's daily price-history archives are 7z containers using
 # the PPMd compression method (`prices-YYYY-MM-DD.ppmd.7z`) -- stdlib
 # `lzma`/`zipfile` cannot read the 7z container format at all, and PPMd
