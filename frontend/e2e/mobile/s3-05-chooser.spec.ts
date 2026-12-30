@@ -20,7 +20,7 @@ const EX: [string, string[]][] = [
   ["Convention Exclusives", ["C24", "C25", "C26"]],
   ["Judge Program", ["J24", "J25"]],
   ["Promos", ["P25", "P26"]],
-  ["Other promos", ["G25", "MV26", "GG", "CST"]],
+  ["Other promos", ["G25", "G26", "MV26", "GG", "CST"]],
 ];
 const HAS = new Set(SETS.map((s) => s.code));
 

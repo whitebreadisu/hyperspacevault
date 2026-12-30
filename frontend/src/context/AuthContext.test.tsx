@@ -4,11 +4,14 @@ import { AuthProvider, useAuth } from "./AuthContext";
 import { auth } from "../firebase";
 import { AUTH_CHANNEL_NAME, TAB_ID } from "../utils/authChannel";
 
-const { authStateCallbacks, mockSignOut, mockGetRedirectResult } = vi.hoisted(() => ({
-  authStateCallbacks: [] as Array<(user: unknown) => void>,
-  mockSignOut: vi.fn(),
-  mockGetRedirectResult: vi.fn(),
-}));
+const { authStateCallbacks, idTokenCallbacks, mockSignOut, mockGetRedirectResult } = vi.hoisted(
+  () => ({
+    authStateCallbacks: [] as Array<(user: unknown) => void>,
+    idTokenCallbacks: [] as Array<(user: unknown) => void>,
+    mockSignOut: vi.fn(),
+    mockGetRedirectResult: vi.fn(),
+  })
+);
 
 vi.mock("firebase/auth", () => ({
   // BL-263: src/firebase.ts calls initializeAuth (no resolver) and exports
@@ -21,6 +24,10 @@ vi.mock("firebase/auth", () => ({
   connectAuthEmulator: vi.fn(),
   onAuthStateChanged: vi.fn((_auth: unknown, cb: (user: unknown) => void) => {
     authStateCallbacks.push(cb);
+    return vi.fn();
+  }),
+  onIdTokenChanged: vi.fn((_auth: unknown, cb: (user: unknown) => void) => {
+    idTokenCallbacks.push(cb);
     return vi.fn();
   }),
   signOut: mockSignOut,
@@ -43,6 +50,7 @@ function Consumer() {
 describe("AuthContext", () => {
   beforeEach(() => {
     authStateCallbacks.length = 0;
+    idTokenCallbacks.length = 0;
     mockSignOut.mockClear();
     mockGetRedirectResult.mockReset();
     mockGetRedirectResult.mockResolvedValue(null);
@@ -75,6 +83,18 @@ describe("AuthContext", () => {
     );
     act(() => authStateCallbacks[0]({ email: "a@b.com" }));
     expect(screen.getByText("signed in as a@b.com")).toBeInTheDocument();
+  });
+
+  it("follows a token refresh that finds the email verified", () => {
+    render(
+      <AuthProvider>
+        <Consumer />
+      </AuthProvider>
+    );
+    act(() => authStateCallbacks[0]({ email: "a@b.com", emailVerified: false }));
+    expect(screen.getByText("email not verified")).toBeInTheDocument();
+    act(() => idTokenCallbacks[0]({ email: "a@b.com", emailVerified: true }));
+    expect(screen.getByText("email verified")).toBeInTheDocument();
   });
 
   it("logout calls firebase signOut", () => {

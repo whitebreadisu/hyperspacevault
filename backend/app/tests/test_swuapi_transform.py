@@ -47,6 +47,7 @@ import pytest
 from app.ingestion.swuapi_transform import (
     BASE_SET_CODES,
     CANONICAL_RELEASE_DATES,
+    CARD_NUMBER_CORRECTIONS,
     AmbiguousFallbackError,
     render_exceptions_doc,
     transform,
@@ -397,6 +398,47 @@ def test_fallback_tie_break_unparseable_swuapi_date_counts_as_undated():
     }
     with pytest.raises(AmbiguousFallbackError, match="ZZ1"):
         transform(export)
+
+
+@pytest.mark.parametrize(
+    ("upstream", "stored"),
+    [("576", "567"), ("567", "567"), ("900", "900")],
+    ids=["wrong", "fixed-upstream", "renumbered-upstream"],
+)
+def test_card_number_correction_applies_only_to_the_known_wrong_number(
+    upstream, stored
+):
+    """App Spec §10.11: swuapi numbers the IC27 Cassian Andor promo 576; the
+    card prints 567. The correction stops applying once swuapi changes it."""
+    (uuid,) = CARD_NUMBER_CORRECTIONS
+    promo = {
+        "uuid": uuid,
+        "name": "Cassian Andor",
+        "subtitle": "Blending In",
+        "type": "Unit",
+        "rarity": "Uncommon",
+        "set_code": "IC27",
+        "card_number": upstream,
+        "variant_type": "Foil Prestige",
+        "variant_of_uuid": None,
+    }
+    standard = {
+        **promo,
+        "uuid": "standard",
+        "card_number": "114",
+        "variant_type": "Standard",
+    }
+    result = transform(
+        {"sets": [{"code": "IC27", "name": "Icons"}], "cards": [promo, standard]}
+    )
+    numbers = {v["swuapi_id"]: v["card_number"] for v in result.card_variants}
+    assert numbers == {uuid: stored, "standard": "114"}
+    # The promo is a printing of the Standard card, not a card of its own.
+    assert [b["swuapi_id"] for b in result.base_cards] == ["standard"]
+
+    # A corrected card that is its own base card gets the printed number too.
+    alone = transform({"sets": [], "cards": [{**promo, "variant_type": "Standard"}]})
+    assert alone.base_cards[0]["base_card_number"] == stored
 
 
 def test_ic27_is_a_curated_base_set_with_a_release_date():

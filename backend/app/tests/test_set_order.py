@@ -47,7 +47,8 @@ class TestFr2SetOrderNewestFirst:
             "HMWP", "ASHP", "LAWP", "SECP", "LOFP", "JTLP", "TWIP", "SHDP", "SORP",
         ]  # fmt: skip
         assert order[21:] == [
-            "J24", "J25", "P25", "P26", "C24", "C25", "C26", "G25", "GG", "MV26", "CST",
+            "J24", "J25", "P25", "P26", "C24", "C25", "C26", "G25", "G26", "GG", "MV26",
+            "CST",
         ]  # fmt: skip
 
     def test_fr2_08_card_number_still_ascending_within_a_set(self):
