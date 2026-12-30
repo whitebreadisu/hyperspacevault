@@ -1,15 +1,15 @@
-<!-- generated 2026-12-30 by .github/scripts/docs_index.mjs from a079044 — do not hand-edit; regenerate with: node .github/scripts/docs_index.mjs --write -->
+<!-- generated 2026-12-30 by .github/scripts/docs_index.mjs from 82cc410 — do not hand-edit; regenerate with: node .github/scripts/docs_index.mjs --write -->
 # Documentation index (generated)
 
 Generated section-level index of the three public specs, for retrieval and for the doc-currency audit: one row per `##` / `###` section, with its starting line, its size (`Bytes (LF)`, LF-normalised UTF-8 so Windows and Linux agree; a `##` row includes its `###` children), the first dated banner line in the section's own text, the ADRs it mentions, the code paths it cites in backticks (historical citations excluded) and the archive headings its tombstones quote. Regenerate with `node .github/scripts/docs_index.mjs --write`; CI fails when the committed file is stale; never hand-edit.
 
 ## SWU_Application_Spec.md
 
-Total 338,260 B (LF) · 26 h2 · 77 h3
+Total 338,321 B (LF) · 26 h2 · 77 h3
 
 | § | Section | Line | Bytes (LF) | Dated banner | ADRs | Code paths cited | Archive headings quoted |
 |---|---|---|---|---|---|---|---|
-| — | (preamble: title and front matter) | 1 | 4,562 | 2026-11-13 Last updated | 0032 | `docs/decisions` | "Archived 2026-10-18 — tier purity round 2 (BL-271 Phase C)" |
+| — | (preamble: title and front matter) | 1 | 4,623 | 2026-12-30 Last updated | 0032 | `docs/decisions` | "Archived 2026-10-18 — tier purity round 2 (BL-271 Phase C)" |
 | h2 | [§1. Status under the documentation regime](SWU_Application_Spec.md#1-status-under-the-documentation-regime) | 22 | 573 |  | 0020 | `docs/decisions` | "Archived 2026-10-18 — tier purity round 2 (BL-271 Phase C)" |
 | h2 | [§2. Product frame (requirements that drive the design)](SWU_Application_Spec.md#2-product-frame-requirements-that-drive-the-design) | 30 | 1,611 |  | 0008 |  | "Archived 2026-10-18 — tier purity round 2 (BL-271 Phase C)" |
 | h2 | [§3. Core concepts](SWU_Application_Spec.md#3-core-concepts) | 47 | 3,184 |  |  |  |  |
@@ -116,15 +116,15 @@ Total 338,260 B (LF) · 26 h2 · 77 h3
 
 ## SWU_Platform_Spec.md
 
-Total 159,574 B (LF) · 6 h2 · 43 h3
+Total 159,632 B (LF) · 6 h2 · 43 h3
 
 | § | Section | Line | Bytes (LF) | Dated banner | ADRs | Code paths cited | Archive headings quoted |
 |---|---|---|---|---|---|---|---|
 | — | (preamble: title and front matter) | 1 | 96 | 2026-06-14 Version 1.0 \| Created |  |  |  |
 | h2 | [§Purpose & How to Use This Document](SWU_Platform_Spec.md#purpose--how-to-use-this-document) | 7 | 2,359 |  | 0020 | `backend/app/tests/test_route_registry.py`, `docs/decisions` | "Archived 2026-10-18 — tier purity round 2 (BL-271 Phase C)" |
-| h2 | [§1. Auth & Tenancy Architecture](SWU_Platform_Spec.md#1-auth--tenancy-architecture) | 30 | 29,597 |  |  |  |  |
+| h2 | [§1. Auth & Tenancy Architecture](SWU_Platform_Spec.md#1-auth--tenancy-architecture) | 30 | 29,655 |  |  |  |  |
 | h3 | [§1.1 Overview](SWU_Platform_Spec.md#11-overview) | 32 | 5,889 |  | 0008, 0019, 0027 | `backend/app/auth.py`, `backend/app/database.py`, `backend/app/routers/relay.py`, `backend/app/services/feedback.py`, `backend/app/tests/test_shared_scope.py` | "Archived 2026-10-18 — tier purity round 2 (BL-271 Phase C)" |
-| h3 | [§1.2 Where the token is verified — `app/auth.py`](SWU_Platform_Spec.md#12-where-the-token-is-verified--appauthpy) | 66 | 4,723 |  | 0034 | `backend/app/auth.py`, `frontend/src/api/authedFetch.ts`, `frontend/src/components/VerifyEmailBanner.tsx` |  |
+| h3 | [§1.2 Where the token is verified — `app/auth.py`](SWU_Platform_Spec.md#12-where-the-token-is-verified--appauthpy) | 66 | 4,781 |  | 0034 | `backend/app/auth.py`, `frontend/src/api/authedFetch.ts`, `frontend/src/components/VerifyEmailBanner.tsx` |  |
 | h3 | [§1.3 The `Depends` chain and the route registry](SWU_Platform_Spec.md#13-the-depends-chain-and-the-route-registry) | 74 | 4,902 |  |  | `backend/app/database.py`, `backend/app/tests/test_route_registry.py` | "Archived 2026-10-18 — tier purity round 2 (BL-271 Phase C)" |
 | h3 | [§1.4 `get_db` step by step — `app/database.py` (`get_db` → `_open_authenticated_session`)](SWU_Platform_Spec.md#14-get_db-step-by-step--appdatabasepy-get_db--_open_authenticated_session) | 135 | 2,279 |  | 0001 | `backend/app/database.py`, `backend/app/middleware.py` |  |
 | h3 | [§1.5 Row-Level Security policies](SWU_Platform_Spec.md#15-row-level-security-policies) | 151 | 8,100 |  |  |  |  |

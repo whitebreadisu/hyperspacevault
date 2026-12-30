@@ -38,7 +38,8 @@ async function tokenIfNowVerified(user: User): Promise<string | null> {
  * verification by up to an hour, and Firebase's own start-up reload updates
  * the User but not that token, so a user who verified on another device was
  * refused with no banner on screen. The retry cannot repeat a write: the gate
- * refuses before the route runs. */
+ * refuses before the route runs. It is dropped if the user signed out or
+ * switched account meanwhile. */
 export async function authedFetch(url: string, init: RequestInit = {}): Promise<Response> {
   const user = auth.currentUser;
 
@@ -52,5 +53,5 @@ export async function authedFetch(url: string, init: RequestInit = {}): Promise<
   if (!user || !(await isEmailNotVerified(res))) return res;
 
   const freshToken = await tokenIfNowVerified(user);
-  return freshToken ? send(freshToken) : res;
+  return freshToken && auth.currentUser === user ? send(freshToken) : res;
 }

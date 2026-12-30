@@ -41,9 +41,9 @@ describe("authedFetch", () => {
       new Response(JSON.stringify({ detail: "email_not_verified" }), { status: 403 });
 
     /** A user whose cached token predates the verification. */
-    function staleUser(verifiedAfterReload: boolean) {
+    function staleUser(verifiedAfterReload: boolean, verifiedBefore = false) {
       const user = {
-        emailVerified: false,
+        emailVerified: verifiedBefore,
         getIdToken: vi.fn(async (force?: boolean) => (force ? "fresh" : "stale")),
         reload: vi.fn(async () => {
           user.emailVerified = verifiedAfterReload;
@@ -67,6 +67,28 @@ describe("authedFetch", () => {
       expect(url).toBe("/api/inventory/1/adjust");
       expect(retry).toMatchObject(init);
       expect((retry?.headers as Headers).get("Authorization")).toBe("Bearer fresh");
+    });
+
+    it("retries when Firebase's start-up reload already marked the user verified", async () => {
+      staleUser(true, true);
+      const fetchSpy = vi
+        .spyOn(globalThis, "fetch")
+        .mockResolvedValueOnce(refusal())
+        .mockResolvedValueOnce(new Response("ok"));
+      expect((await authedFetch("/api/inventory/1/adjust", { method: "POST" })).status).toBe(200);
+      const retry = fetchSpy.mock.calls[1][1]?.headers as Headers;
+      expect(retry.get("Authorization")).toBe("Bearer fresh");
+    });
+
+    it("does not retry for a user who signed out meanwhile", async () => {
+      const user = staleUser(true);
+      user.reload.mockImplementation(async () => {
+        user.emailVerified = true;
+        authState.currentUser = null;
+      });
+      const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValue(refusal());
+      expect((await authedFetch("/api/inventory/1/adjust", { method: "POST" })).status).toBe(403);
+      expect(fetchSpy).toHaveBeenCalledTimes(1);
     });
 
     it("returns the refusal, still readable, when the email is not verified", async () => {

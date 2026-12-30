@@ -436,6 +436,10 @@ def test_card_number_correction_applies_only_to_the_known_wrong_number(
     # The promo is a printing of the Standard card, not a card of its own.
     assert [b["swuapi_id"] for b in result.base_cards] == ["standard"]
 
+    # A corrected card that is its own base card gets the printed number too.
+    alone = transform({"sets": [], "cards": [{**promo, "variant_type": "Standard"}]})
+    assert alone.base_cards[0]["base_card_number"] == stored
+
 
 def test_ic27_is_a_curated_base_set_with_a_release_date():
     """BL-349: IC27 is curated as a base set and dated (2026-11-20 street
