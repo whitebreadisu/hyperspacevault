@@ -52,7 +52,7 @@ export const EXCLUSIVE_SUBGROUPS: readonly ExclusiveSubgroup[] = [
   { label: "Convention Exclusives", codes: ["C24", "C25", "C26"] },
   { label: "Judge Program", codes: ["J24", "J25"] },
   { label: "Promos", codes: ["P25", "P26"] },
-  { label: "Other promos", codes: ["G25", "MV26", "GG", "CST"] },
+  { label: "Other promos", codes: ["G25", "G26", "MV26", "GG", "CST"] },
 ];
 
 /** A base set's Weekly Play companion code -- the base code plus a trailing

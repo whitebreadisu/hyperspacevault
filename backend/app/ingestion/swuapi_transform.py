@@ -72,6 +72,15 @@ CANONICAL_RELEASE_DATES: dict[str, str] = {
 }
 
 
+# Collector numbers swuapi has wrong, checked against the printed card
+# (App Spec §10.11). uuid -> (swuapi's number, printed number). Applied only
+# while swuapi still sends the wrong number, so its own fix wins.
+CARD_NUMBER_CORRECTIONS: dict[str, tuple[str, str]] = {
+    # IC27 Cassian Andor - Blending In, booster-pack promo: digits swapped.
+    "01a285bb-cac2-7351-8f15-e3f7eced06e1": ("576", "567"),
+}
+
+
 class AmbiguousFallbackError(ValueError):
     """Raised when the §10.6 fallback finds more than one non-token
     Standard match for a non-Standard root and the earliest-released-set
@@ -131,6 +140,11 @@ def repair_mojibake(text: str | None) -> str | None:
         return bytes(data).decode("utf-8")
     except UnicodeDecodeError:
         return text
+
+
+def _card_number(card: dict) -> str:
+    wrong, printed = CARD_NUMBER_CORRECTIONS.get(card["uuid"], (None, None))
+    return printed if printed and card["card_number"] == wrong else card["card_number"]
 
 
 def _is_token(card: dict) -> bool:
@@ -305,7 +319,7 @@ def transform(export: dict) -> IngestionResult:
             {
                 "swuapi_id": root["uuid"],
                 "set_code": root["set_code"],
-                "base_card_number": root["card_number"],
+                "base_card_number": _card_number(root),
                 "name": repair_mojibake(root["name"]),
                 "subtitle": repair_mojibake(root.get("subtitle")),
                 "type": root["type"],
@@ -339,7 +353,7 @@ def transform(export: dict) -> IngestionResult:
                 "base_card_swuapi_id": base_uuid,
                 "variant_type": card["variant_type"],
                 "source_set_code": card["set_code"],
-                "card_number": card["card_number"],
+                "card_number": _card_number(card),
                 "front_image_url": card.get("front_image_url"),
                 "back_image_url": card.get("back_image_url"),
                 "stamp_group": (

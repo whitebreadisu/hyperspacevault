@@ -58,6 +58,7 @@ CURATED_EXPORT_SET_ORDER = [
     "C25",
     "C26",
     "G25",
+    "G26",
     "GG",
     "MV26",
     "CST",

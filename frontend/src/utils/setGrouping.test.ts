@@ -57,7 +57,7 @@ describe("setGrouping constants", () => {
       "Other promos",
     ]);
     expect(EXCLUSIVE_SUBGROUPS[0].codes).toEqual(["C24", "C25", "C26"]);
-    expect(EXCLUSIVE_SUBGROUPS[3].codes).toEqual(["G25", "MV26", "GG", "CST"]);
+    expect(EXCLUSIVE_SUBGROUPS[3].codes).toEqual(["G25", "G26", "MV26", "GG", "CST"]);
   });
 
   it("weeklyPlayCodeFor appends P to the base code", () => {
@@ -250,7 +250,7 @@ describe("FR2-01 set order newest first (BL-258)", () => {
       ["Convention Exclusives", ["C24", "C25", "C26"]],
       ["Judge Program", ["J24", "J25"]],
       ["Promos", ["P25", "P26"]],
-      ["Other promos", ["G25", "MV26", "GG", "CST"]],
+      ["Other promos", ["G25", "G26", "MV26", "GG", "CST"]],
     ]);
   });
 

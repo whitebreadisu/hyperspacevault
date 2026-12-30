@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import {
   onAuthStateChanged,
+  onIdTokenChanged,
   signOut,
   getRedirectResult,
   getAdditionalUserInfo,
@@ -63,6 +64,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setEmailVerified(nextUser?.emailVerified ?? false);
       setLoading(false);
     });
+  }, []);
+
+  // A token refresh does not fire onAuthStateChanged, so this is how the
+  // verify banner learns that authedFetch found the email verified.
+  useEffect(() => {
+    return onIdTokenChanged(auth, (nextUser) => setEmailVerified(nextUser?.emailVerified ?? false));
   }, []);
 
   // Completes a signInWithRedirect Google sign-in that fell back from a
