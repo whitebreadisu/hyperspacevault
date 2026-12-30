@@ -37,6 +37,8 @@ def test_derive_stem_and_object_paths_are_re_exported_and_still_correct():
         ("0278_Qui%20Gon%20Jinn_EN-1.png", "0278_Qui_Gon_Jinn_EN-1"),
         ("Chirrut%20%C3%8Emwe.v2.png", "Chirrut_mwe_v2"),
         ("Chirrut Îmwe.v2.png", "Chirrut_mwe_v2"),
+        ("card;v=2.png", "card_v_2"),
+        ("card__a-b.png", "card__a-b"),
     ],
 )
 def test_derive_stem_makes_names_the_image_route_serves(filename, stem):

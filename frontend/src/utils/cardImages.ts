@@ -5,6 +5,12 @@ import type { ImageRenditions } from "../api/baseCards";
 // SERVE_PREFIX exactly.
 const SERVE_PREFIX = "/images/";
 
+/** Each run of percent-escapes or of characters the image route refuses
+ * becomes one "_" (image_paths.py _UNSAFE_STEM_CHARS). */
+export function safeStem(stem: string): string {
+  return stem.replace(/(?:%[0-9A-Fa-f]{2}|[^A-Za-z0-9_-])+/g, "_");
+}
+
 /** Client-side port of backend/app/services/image_paths.py's derive_stem --
  * the CDN filename, extension and querystring stripped. Uses the WHATWG URL
  * parser's `.pathname`, which -- like Python's `urlparse(url).path` -- keeps
@@ -13,15 +19,15 @@ const SERVE_PREFIX = "/images/";
  * which matters because ADR-0012's dominant stored-URL form is
  * double-slash-origin (~29:1 over single-slash). Mirrors derive_stem's
  * `path.rsplit("/", 1)[-1]` then `rsplit(".", 1)[0] if "." in filename`
- * exactly: last path segment, then everything before its last dot, then each
- * run of characters the image route refuses becomes one "_". */
+ * exactly: last path segment, then everything before its last dot, then
+ * safeStem. */
 function deriveStem(url: string): string {
   const path = new URL(url).pathname;
   const segments = path.split("/");
   const filename = segments[segments.length - 1];
   const dotIndex = filename.lastIndexOf(".");
   const stem = dotIndex === -1 ? filename : filename.slice(0, dotIndex);
-  return stem.replace(/(?:%[0-9A-Fa-f]{2}|[^A-Za-z0-9_-])+/g, "_");
+  return safeStem(stem);
 }
 
 /** Client-side port of image_paths.py's object_paths/

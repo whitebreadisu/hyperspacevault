@@ -20,7 +20,7 @@ the API composes URLs from catalog data without any catalog change.
 from __future__ import annotations
 
 import re
-from urllib.parse import urlparse
+from urllib.parse import urlsplit
 
 CACHE_CONTROL = "public, max-age=31536000, immutable"
 RENDITION_WIDTHS = (640, 320)
@@ -49,7 +49,7 @@ def derive_stem(url: str) -> str:
     of unsafe characters becomes one "_": some source files have spaces in
     their names ("..._Cassian%20Andor_EN.png"). frontend/src/utils/
     cardImages.ts deriveStem must give the same result."""
-    path = urlparse(url).path
+    path = urlsplit(url).path
     filename = path.rsplit("/", 1)[-1]
     stem = filename.rsplit(".", 1)[0] if "." in filename else filename
     return _UNSAFE_STEM_CHARS.sub("_", stem)

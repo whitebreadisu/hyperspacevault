@@ -118,6 +118,8 @@ describe("deriveRenditions (BL-146, mirrors backend test_image_paths.py)", () =>
     ["0278_Qui%20Gon%20Jinn_EN-1.png", "0278_Qui_Gon_Jinn_EN-1"],
     ["Chirrut%20%C3%8Emwe.v2.png", "Chirrut_mwe_v2"],
     ["Chirrut Îmwe.v2.png", "Chirrut_mwe_v2"],
+    ["card;v=2.png", "card_v_2"],
+    ["card__a-b.png", "card__a-b"],
   ])("replaces characters the image route refuses: %s", (filename, stem) => {
     const url = `https://cdn.svc.asmodee.net/card_medias/${filename}`;
     expect(deriveRenditions(url).w320).toBe(`/images/cards/${stem}_320.webp`);

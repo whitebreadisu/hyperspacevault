@@ -40,7 +40,12 @@ import httpx
 from sqlalchemy import create_engine, text
 
 from app.db_url import sa_url
-from app.ingestion.image_mirror import MirrorResult, get_bucket, mirror_image
+from app.ingestion.image_mirror import (
+    MirrorResult,
+    derive_stem,
+    get_bucket,
+    mirror_image,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -170,10 +175,16 @@ def run_backfill(
     bucket = get_bucket(bucket_name)
     rate_limiter = RateLimiter(rate)
     report = ConservationReport(total=len(urls))
+    # Two sources with one stem would share objects, and the second would be
+    # served the first one's image: it fails instead.
+    source_of_stem: dict[str, str] = {}
 
     with httpx.Client(timeout=DOWNLOAD_TIMEOUT_SECONDS) as http_client:
         for i, url in enumerate(urls, start=1):
             try:
+                first = source_of_stem.setdefault(derive_stem(url), url)
+                if first != url:
+                    raise ValueError(f"same object name as {first}")
                 result = mirror_with_retry(url, bucket, http_client, rate_limiter)
                 if result.uploaded:
                     report.uploaded += 1

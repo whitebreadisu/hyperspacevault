@@ -133,6 +133,19 @@ def test_mirror_with_retry_does_not_retry_non_transient_errors(monkeypatch):
 # --- run_backfill: end-to-end accounting with mirror_with_retry mocked ----
 
 
+def test_run_backfill_fails_a_second_source_with_the_same_object_name(monkeypatch):
+    monkeypatch.setattr(backfill, "get_bucket", lambda _name: object())
+    monkeypatch.setattr(
+        backfill,
+        "mirror_with_retry",
+        lambda url, *_: MirrorResult(url=url, uploaded=["x"], skipped=[]),
+    )
+    urls = ["https://cdn.example.com/A%20B.png", "https://cdn.example.com/A_B.png"]
+    report = backfill.run_backfill(urls, bucket_name="fake-bucket", rate=0)
+    assert report.uploaded == 1
+    assert [url for url, _ in report.failures] == [urls[1]]
+
+
 def test_run_backfill_accounts_for_every_url_uploaded_skipped_and_failed(monkeypatch):
     monkeypatch.setattr(backfill, "get_bucket", lambda _name: object())
 

@@ -121,7 +121,8 @@ export function cardPageUrl(
 /** The page never names the official CDN (design note §5a, "no
  * hotlinking"): a printing's stored CDN URL is replaced by its same-origin
  * original rendition. The components only test it for presence (the flip)
- * and derive renditions from its file name, which is unchanged. */
+ * and derive renditions from its file name, which reads the same in both
+ * (safeStem). */
 function sameOrigin(url: string | null, images: PublicVariant["front_images"]): string | null {
   if (!url) return null;
   return images?.original ? CANONICAL_ORIGIN + images.original : null;
