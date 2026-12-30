@@ -19,6 +19,7 @@ the API composes URLs from catalog data without any catalog change.
 
 from __future__ import annotations
 
+import re
 from urllib.parse import urlparse
 
 CACHE_CONTROL = "public, max-age=31536000, immutable"
@@ -37,12 +38,21 @@ CDN_ORIGIN = "https://cdn.starwarsunlimited.com"
 SERVE_PREFIX = "/images/"
 
 
+# A run of percent-escapes or of characters the serving route refuses
+# (app/routers/images.py STEM_RE).
+_UNSAFE_STEM_CHARS = re.compile(r"(?:%[0-9A-Fa-f]{2}|[^A-Za-z0-9_-])+")
+
+
 def derive_stem(url: str) -> str:
     """The CDN filename, extension and querystring stripped -- the shared
-    basename every one of this image's stored objects is built from."""
+    basename every one of this image's stored objects is built from. Each run
+    of unsafe characters becomes one "_": some source files have spaces in
+    their names ("..._Cassian%20Andor_EN.png"). frontend/src/utils/
+    cardImages.ts deriveStem must give the same result."""
     path = urlparse(url).path
     filename = path.rsplit("/", 1)[-1]
-    return filename.rsplit(".", 1)[0] if "." in filename else filename
+    stem = filename.rsplit(".", 1)[0] if "." in filename else filename
+    return _UNSAFE_STEM_CHARS.sub("_", stem)
 
 
 def object_paths(url: str) -> dict[str, str]:

@@ -7,6 +7,9 @@ which still pass against the re-exported names); this file covers the two
 functions Phase 3 adds on top.
 """
 
+import pytest
+
+from app.routers.images import STEM_RE
 from app.services.image_paths import (
     CDN_ORIGIN,
     derive_stem,
@@ -24,6 +27,22 @@ def test_derive_stem_and_object_paths_are_re_exported_and_still_correct():
         "640": "cards/card_0801_abc123_640.webp",
         "320": "cards/card_0801_abc123_320.webp",
     }
+
+
+# The same pairs are pinned in frontend/src/utils/cardImages.test.ts.
+@pytest.mark.parametrize(
+    ("filename", "stem"),
+    [
+        ("0567_SWHA_URHUQ_Cassian%20Andor_EN.png", "0567_SWHA_URHUQ_Cassian_Andor_EN"),
+        ("0278_Qui%20Gon%20Jinn_EN-1.png", "0278_Qui_Gon_Jinn_EN-1"),
+        ("Chirrut%20%C3%8Emwe.v2.png", "Chirrut_mwe_v2"),
+        ("Chirrut Îmwe.v2.png", "Chirrut_mwe_v2"),
+    ],
+)
+def test_derive_stem_makes_names_the_image_route_serves(filename, stem):
+    derived = derive_stem(f"https://cdn.svc.asmodee.net/card_medias/{filename}")
+    assert derived == stem
+    assert STEM_RE.match(derived)
 
 
 def test_same_origin_renditions_shape():
