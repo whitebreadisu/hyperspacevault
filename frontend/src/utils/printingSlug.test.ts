@@ -267,6 +267,22 @@ describe("printing slug", () => {
     expect(new Set(s.values()).size).toBe(3);
   });
 
+  it("gives a clashing pair the same slugs from a source name with spaces and its same-origin copy", () => {
+    const pair = (a: string, b: string) => [
+      p(41, "Foil Prestige", "IC27", "567", a, "Foil Prestige", "Retail"),
+      p(42, "Foil Prestige", "IC27", "567", b, "Foil Prestige", "Retail"),
+    ];
+    const cdn = "https://cdn.svc.asmodee.net/card_medias";
+    const source = printingSlugs(
+      pair(`${cdn}/0567_Cassian%20Andor_EN.png`, `${cdn}/0567_Cassian%20Andor_EN-1.png`)
+    );
+    const copy = printingSlugs(
+      pair("/images/cards/0567_Cassian_Andor_EN.png", "/images/cards/0567_Cassian_Andor_EN-1.png")
+    );
+    expect(source.get(41)).not.toBe(source.get(42));
+    expect(source).toEqual(copy);
+  });
+
   it("reads alike from the list's CDN URLs and from toPageCard's same-origin copies", () => {
     const card = {
       id: 1,

@@ -21,6 +21,8 @@
 // A slug a link names that the card does not carry resolves to nothing, and
 // the caller opens the default.
 
+import { safeStem } from "./cardImages";
+
 export interface SluggedPrinting {
   variant_id: number;
   finish: string | null;
@@ -89,7 +91,7 @@ export function serializedTier(url: string | null | undefined): SerializedTier |
 function fileStem(url: string | null): string {
   const name = (url ?? "").slice((url ?? "").lastIndexOf("/") + 1);
   const dot = name.lastIndexOf(".");
-  return dot > 0 ? name.slice(0, dot) : name;
+  return safeStem(dot > 0 ? name.slice(0, dot) : name);
 }
 
 /** The slug a printing has on its own, before any clash. */
