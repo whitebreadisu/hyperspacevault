@@ -17,10 +17,13 @@ Where Hyperspace Vault is heading. This page is generated from the project's pri
 - A wanted list you can share, so friends can see which cards you are hunting.
 - Binders: split your copies across named lists and see what is left in storage.
 - Track cards you have lent out, and mark surplus copies for trade.
-- Share a binder or your trade pile with a link.
 - Set your own playset size (3, 4, 6...) and completion follows it.
 - Add a whole set at once: pick a finish and a quantity.
 - Intro Battle: Hoth duplicate printings count toward one playset.
 - Choose Cardmarket or TCGplayer as your price source.
 - Import your HoloScan collection cleanly.
 - Per-printing playset pips in the desktop hover card.
+
+## Recently shipped
+
+- Share a binder or your trade pile with a link. (2026-11-13)
