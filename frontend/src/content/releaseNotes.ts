@@ -38,6 +38,45 @@ export type ReleaseNotesEntry =
 
 export const RELEASE_NOTES: ReleaseNotesEntry[] = [
   {
+    // BL-364 (Gift Box 2026, Icons 567, image names) + BL-365 (verified email
+    // refused) + BL-366 (Dependabot batch). Owner said "promote" 2026-12-30;
+    // date = promote day (America/Chicago). Text owner-approved 2026-12-30.
+    kind: "release",
+    key: "2.5.1",
+    version: "2.5.1",
+    date: "2026-12-30",
+    title: "New promos, and a sign-in fix",
+    sections: [
+      {
+        heading: "New",
+        items: [
+          {
+            title: "Promo cards",
+            body: "The 2026 Gift Box cards (Moff Gideon, General Veers and Chewbacca) and the Cassian Andor promo from Icons are in, along with five more judge and Weekly Play promos. Thanks to everyone who told us they were missing.",
+          },
+        ],
+      },
+      {
+        heading: "Fixes",
+        items: [
+          {
+            title: "Verified, but still locked out",
+            body: "If you verified your email on another device, the app could keep refusing to add cards for up to an hour. Fixed.",
+          },
+        ],
+      },
+      {
+        heading: "System upgrades",
+        items: [
+          {
+            title: "Under the hood",
+            body: "Security updates and cleanup behind the scenes. Nothing you'll notice.",
+          },
+        ],
+      },
+    ],
+  },
+  {
     // BL-344 (Stashes) + BL-341 (navigation) + BL-349 (Icons 2027 Edition) +
     // BL-209 (stash sharing, with BL-357) + BL-338 (search discoverability) +
     // BL-358 (new-version banner) + BL-359 (feature tour) + BL-360 + BL-354.

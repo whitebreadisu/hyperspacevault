@@ -15,6 +15,7 @@ the **Milestones** table is hand-written narrative.
 
 | Date | Version | Release |
 |---|---|---|
+| 2026-12-30 | v2.5.1 | New promos, and a sign-in fix |
 | 2026-11-13 | v2.5 | A place for every card |
 | 2026-11-07 | v2.4 | A new look up top |
 | 2026-11-03 | v2.3 | Every card gets its own page |
