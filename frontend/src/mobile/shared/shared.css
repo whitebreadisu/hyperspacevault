@@ -123,6 +123,12 @@
 /* ── The account slot in a share, anonymous: a Sign in text link where
  * desktop puts its Sign In button (13 px / 0.04em so the wordmark never
  * truncates). */
+.m-app__screen[data-pane="shared"] .m-vh__tag {
+  /* The Sign in link leaves this tag line less room than the Vault's own
+   * header: a three-part version ("v2.5.1") must still clear Feedback at
+   * 360 px. */
+  letter-spacing: 0.06em;
+}
 .m-app .m-shared-signin {
   min-height: 44px;
   min-width: 44px;

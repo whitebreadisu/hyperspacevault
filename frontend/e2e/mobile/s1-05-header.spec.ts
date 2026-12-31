@@ -115,7 +115,7 @@ test("s1-05-header-rest", async ({ page }) => {
     return { img: s.backgroundImage, size: s.backgroundSize, pos: s.backgroundPosition };
   });
   expect(sky.img).toContain("linear-gradient(90deg, rgba(9, 11, 20, 0.62), rgba(9, 11, 20, 0.28))");
-  expect(sky.img).toMatch(/starfield_[A-Z]+\.jpg/);
+  expect(sky.img).toMatch(/starfield_[A-Z0-9]+\.jpg/);
   expect(sky.size).toMatch(/^cover(, cover)*$/);
   expect(sky.pos).toMatch(/^50% 50%(, 50% 50%)*$/);
 
