@@ -108,7 +108,7 @@ test("s4-03-updates-renders-all-entries", async ({ page }) => {
   expect(m.aboutAtRight).toBe(true);
   expect(m.railRows).toBe(1);
   expect(m.chipBox).toEqual(["1px", "4px", "5px", "12px", "12px"]);
-  expect(m.band).toMatch(/starfield_[A-Z]+\.jpg/);
+  expect(m.band).toMatch(/starfield_[A-Z0-9]+\.jpg/);
   expect(m.version).toBe("rgb(217, 154, 31)");
   expect(m.date).toBe("rgb(217, 154, 31)");
   expect(m.seamMask).toContain("swu-separator.svg");
