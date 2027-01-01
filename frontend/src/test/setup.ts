@@ -1,4 +1,4 @@
-import "@testing-library/jest-dom";
+import "@testing-library/jest-dom/vitest";
 
 // BL-95: cross-tab sync tests (AuthContext / VerifyEmailAction) use a real
 // BroadcastChannel to exercise genuine ping/pong round-trips instead of a
