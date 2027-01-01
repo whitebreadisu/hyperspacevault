@@ -25,7 +25,7 @@
     "e2e:mobile:ui": "playwright test --ui"
   },
   "dependencies": {
-    "@tanstack/react-virtual": "^3.14.9",
+    "@tanstack/react-virtual": "^3.15.5",
     "firebase": "^13.2.0",
     "posthog-js": "^1.447.9",
     "react": "^19.3.1",
